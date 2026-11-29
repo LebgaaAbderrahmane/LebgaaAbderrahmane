@@ -1,17 +1,46 @@
+"""Generate the self-hosted profile cards.
+
+Emits two SVGs from a single GitHub GraphQL payload:
+
+  cards/dashboard.svg  stats + language split + monthly activity (830x420)
+  cards/streak.svg     total / current / longest streak (830x130)
+
+Both adapt to the viewer's light or dark colour scheme, so they never show up
+as dark slabs on a white profile.
+"""
+
 import datetime
 import json
 import math
 import os
 import sys
 
-ACCENT = "#36BCF7"
-BG = "#0d1117"
-MUTED = "#c9d1d9"
-DIVIDER = "#21262d"
-BAR_DIM = "#1f6feb"
-
 W = 830
-H = 200
+FONT = "Segoe UI, Ubuntu, sans-serif"
+
+DASHBOARD_H = 420
+STREAK_H = 130
+
+# Colours live in CSS classes instead of inline attributes so the light-mode
+# media query can override them. Presentation attributes cannot be overridden
+# by CSS in every engine, so keep them out of the shape elements.
+STYLE = """<style>
+  text{font-family:'Segoe UI', Ubuntu, sans-serif}
+  .bg{fill:#0d1117}
+  .fg{fill:#c9d1d9}
+  .muted{fill:#8b949e}
+  .accent{fill:#36BCF7}
+  .divider{stroke:#21262d}
+  .track{fill:#21262d}
+  @media (prefers-color-scheme: light){
+    .bg{fill:#ffffff}
+    .fg{fill:#1f2328}
+    .muted{fill:#57606a}
+    .accent{fill:#0969da}
+    .divider{stroke:#d0d7de}
+    .track{fill:#eaeef2}
+  }
+</style>"""
 
 source = sys.argv[1] if len(sys.argv) > 1 else "cards.json"
 with open(source) as f:
@@ -24,62 +53,60 @@ user = payload["data"]["user"]
 coll = user["contributionsCollection"]
 repos = [r for r in user["repositories"]["nodes"] if r is not None]
 
-FONT = "Segoe UI, Ubuntu, sans-serif"
-
 
 def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def wrap(inner):
+def text(x, y, s, size=12, cls="muted", weight="400", anchor="middle"):
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
-        f'viewBox="0 0 {W} {H}" role="img">\n'
-        f'  <rect width="{W}" height="{H}" fill="{BG}" rx="4.5"/>\n{inner}\n</svg>\n'
+        f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" '
+        f'font-weight="{weight}" class="{cls}">{esc(s)}</text>'
     )
 
 
-def save(name, inner):
+def est_w(s, size=12):
+    """Rough advance-width estimate, good enough to lay out a legend row."""
+    wide, narrow = set("MW@%"), set("il.,:;'|! ")
+    total = 0.0
+    for ch in s:
+        if ch in wide:
+            total += 10.5
+        elif ch in narrow:
+            total += 3.6
+        elif ch.isupper():
+            total += 8.2
+        else:
+            total += 7.0
+    return total * size / 12
+
+
+def divider(x1, y1, x2, y2):
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" class="divider" stroke-width="1"/>'
+
+
+def save(name, height, inner, aria):
     os.makedirs("cards", exist_ok=True)
-    with open(f"cards/{name}.svg", "w") as f:
-        f.write(wrap(inner))
-    print(f"cards/{name}.svg written")
-
-
-def label(cx, y, text, size, fill, weight="400", anchor="middle"):
-    return (
-        f'<text x="{cx}" y="{y}" text-anchor="{anchor}" font-family=\'{FONT}\' '
-        f'font-size="{size}" font-weight="{weight}" fill="{fill}">{esc(text)}</text>'
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" '
+        f'viewBox="0 0 {W} {height}" role="img" aria-label="{esc(aria)}">\n'
+        f"  {STYLE}\n"
+        f'  <rect width="{W}" height="{height}" rx="6" class="bg"/>\n'
+        f"{inner}\n</svg>\n"
     )
+    with open(f"cards/{name}.svg", "w") as f:
+        f.write(svg)
+    print(f"cards/{name}.svg written ({len(svg)} bytes)")
 
 
-# ---------------- stats ----------------
+# ---------------------------------------------------------------- data
+
 total_stars = sum(r.get("stargazerCount") or 0 for r in repos)
 commits = coll.get("totalCommitContributions") or 0
 prs = coll.get("totalPullRequestContributions") or 0
 issues = coll.get("totalIssueContributions") or 0
 contributed_to = (user.get("repositoriesContributedTo") or {}).get("totalCount", 0)
 
-stats = [
-    ("Stars", f"{total_stars:,}"),
-    ("Commits (this year)", f"{commits:,}"),
-    ("Pull Requests", f"{prs:,}"),
-    ("Issues", f"{issues:,}"),
-    ("Contributed to", f"{contributed_to:,}"),
-]
-parts = []
-step = W / len(stats)
-for i, (lab, val) in enumerate(stats):
-    cx = step * i + step / 2
-    parts.append(label(cx, 82, lab, 13, MUTED))
-    parts.append(label(cx, 128, val, 34, ACCENT, weight="600"))
-    if i > 0:
-        parts.append(
-            f'<line x1="{step * i:.0f}" y1="48" x2="{step * i:.0f}" y2="152" stroke="{DIVIDER}"/>'
-        )
-save("stats", "\n".join(parts))
-
-# ---------------- languages donut ----------------
 lang_bytes = {}
 lang_colors = {}
 for r in repos:
@@ -90,41 +117,10 @@ for r in repos:
             if node.get("color"):
                 lang_colors.setdefault(node["name"], node["color"])
 
-top = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)[:6]
-grand = sum(v for _, v in top) or 1
-fallback = ["#3178c6", "#b07219", "#3572A5", "#a371f7", "#f1e05a", "#89e051"]
+top = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)[:5]
+grand = sum(size for _, size in top) or 1
+fallback = ["#3178c6", "#b07219", "#3572A5", "#a371f7", "#f1e05a"]
 
-inner = ['<g transform="translate(150,100)">']
-cx, cy, r, sw = 0, 0, 62, 30
-angle = -math.pi / 2
-legend = []
-for i, (name, size) in enumerate(top):
-    frac = size / grand
-    a1 = angle + frac * 2 * math.pi
-    x0, y0 = cx + r * math.cos(angle), cy + r * math.sin(angle)
-    x1, y1 = cx + r * math.cos(a1), cy + r * math.sin(a1)
-    large = 1 if (a1 - angle) > math.pi else 0
-    color = lang_colors.get(name) or fallback[i % len(fallback)]
-    inner.append(
-        f'<path d="M {x0:.2f} {y0:.2f} A {r} {r} 0 {large} 1 {x1:.2f} {y1:.2f}" '
-        f'fill="none" stroke="{color or fallback[i % len(fallback)]}" stroke-width="{sw}" '
-        f'stroke-linecap="butt"/>'
-    )
-    legend.append((name, frac, lang_colors.get(name) or fallback[i % len(fallback)]))
-    angle = a1
-inner.append("</g>")
-lx = 330
-for i, (name, frac, color) in enumerate(legend):
-    y = 42 + i * 26
-    inner.append(f'<rect x="{lx}" y="{y - 11}" width="14" height="14" rx="3" fill="{color}"/>')
-    inner.append(
-        f'<text x="{lx + 22}" y="{y + 1}" font-family=\'{FONT}\' font-size="15" fill="{MUTED}">'
-        f'{esc(name)} <tspan fill="{ACCENT}">{frac * 100:.1f}%</tspan></text>'
-    )
-inner.append(label(W / 2 + 130, 178, f"{len(lang_bytes)} languages across {len(repos)} repos", 12, MUTED))
-save("languages", "\n".join(inner))
-
-# ---------------- monthly activity ----------------
 days = []
 for week in coll["contributionCalendar"]["weeks"]:
     for d in week["contributionDays"]:
@@ -138,29 +134,12 @@ for d, c in days:
 keys = sorted(months)[-12:]
 vals = [months[k] for k in keys]
 
-plot_x0, plot_x1, base_y, top_y = 70, W - 50, 155, 45
-bw = (plot_x1 - plot_x0) / len(vals)
-vmax = max(vals) or 1
-parts = []
-for i, v in enumerate(vals):
-    h = (v / vmax) * (base_y - top_y)
-    x = plot_x0 + i * bw + bw * 0.18
-    parts.append(
-        f'<rect x="{x:.1f}" y="{base_y - h:.1f}" width="{bw * 0.64:.1f}" height="{h:.1f}" rx="3" fill="{ACCENT}"/>'
-    )
-    m = datetime.date(keys[i][0], keys[i][1], 1).strftime("%b")
-    parts.append(label(plot_x0 + i * bw + bw / 2, 176, m, 11, MUTED))
-    parts.append(label(plot_x0 + i * bw + bw / 2, base_y - h - 6, f"{v:,}", 10, MUTED))
-parts.append(f'<line x1="{plot_x0}" y1="{base_y}" x2="{plot_x1}" y2="{base_y}" stroke="{DIVIDER}"/>')
-parts.append(label(W / 2, 28, "Contributions per month", 13, MUTED))
-save("activity", "\n".join(parts))
-
-# ---------------- streak ----------------
 longest = 0
 run = 0
 for _, c in days:
     run = run + 1 if c > 0 else 0
     longest = max(longest, run)
+
 current = 0
 i = len(days) - 1
 if i >= 0 and days[i][1] == 0:
@@ -168,23 +147,114 @@ if i >= 0 and days[i][1] == 0:
 while i >= 0 and days[i][1] > 0:
     current += 1
     i -= 1
+
 total = sum(c for _, c in days)
 
+# ---------------------------------------------------------------- bands
+
+PAD = 24
+INNER = W - 2 * PAD
+
+parts = []
+
+# band 1 - headline stats
+stats = [
+    ("Stars", f"{total_stars:,}"),
+    ("Commits this year", f"{commits:,}"),
+    ("Pull requests", f"{prs:,}"),
+    ("Issues", f"{issues:,}"),
+    ("Contributed to", f"{contributed_to:,}"),
+]
+step = W / len(stats)
+for idx, (lab, val) in enumerate(stats):
+    cx = step * idx + step / 2
+    parts.append(text(cx, 60, lab, 12))
+    parts.append(text(cx, 104, val, 32, "accent", "600"))
+    if idx:
+        parts.append(divider(step * idx, 30, step * idx, 112))
+
+# band 2 - language split
+B2 = 130
+parts.append(divider(PAD, B2, W - PAD, B2))
+parts.append(text(PAD, B2 + 30, "Languages", 13, "fg", "600", "start"))
+parts.append(text(W - PAD, B2 + 30, "share of code, by volume", 11, "muted", "400", "end"))
+
+bar_y, bar_h, gap = B2 + 44, 12, 2
+cursor = PAD
+for idx, (name, size) in enumerate(top):
+    seg_w = max((size / grand) * INNER - gap, 1.5)
+    color = lang_colors.get(name) or fallback[idx % len(fallback)]
+    parts.append(
+        f'<rect x="{cursor:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}" '
+        f'rx="2.5" fill="{color}"/>'
+    )
+    cursor += seg_w + gap
+
+chip_x = PAD
+chip_y = B2 + 82
+for idx, (name, size) in enumerate(top):
+    color = lang_colors.get(name) or fallback[idx % len(fallback)]
+    pct = f"{(size / grand) * 100:.1f}%"
+    parts.append(
+        f'<rect x="{chip_x:.1f}" y="{chip_y - 9}" width="9" height="9" rx="2" fill="{color}"/>'
+    )
+    parts.append(text(chip_x + 15, chip_y, name, 12, "fg", "400", "start"))
+    pct_x = chip_x + 15 + est_w(name) + 6
+    parts.append(text(pct_x, chip_y, pct, 12, "muted", "400", "start"))
+    chip_x = pct_x + est_w(pct) + 26
+
+parts.append(
+    text(PAD, B2 + 112, f"{len(lang_bytes)} languages across {len(repos)} repositories", 11, "muted", "400", "start")
+)
+
+# band 3 - monthly activity
+B3 = 260
+parts.append(divider(PAD, B3, W - PAD, B3))
+parts.append(text(PAD, B3 + 30, "Contributions per month", 13, "fg", "600", "start"))
+
+plot_x0, plot_x1 = PAD + 8, W - PAD - 8
+base_y, top_y = 386, 310
+bw = (plot_x1 - plot_x0) / max(len(vals), 1)
+vmax = max(vals) or 1
+for i, v in enumerate(vals):
+    h = (v / vmax) * (base_y - top_y)
+    x = plot_x0 + i * bw + bw * 0.16
+    parts.append(
+        f'<rect x="{x:.1f}" y="{base_y - h:.1f}" width="{bw * 0.68:.1f}" '
+        f'height="{h:.1f}" rx="3" class="accent"/>'
+    )
+    if v:
+        parts.append(text(plot_x0 + i * bw + bw / 2, base_y - h - 7, f"{v:,}", 10))
+    parts.append(
+        text(plot_x0 + i * bw + bw / 2, base_y + 16, datetime.date(keys[i][0], keys[i][1], 1).strftime("%b"), 11)
+    )
+parts.append(divider(plot_x0, base_y, plot_x1, base_y))
+
+save(
+    "dashboard",
+    DASHBOARD_H,
+    "\n".join(parts),
+    f"{total_stars} stars, {commits} commits this year, {prs} pull requests. "
+    f"Top language {top[0][0] if top else 'n/a'}. {total:,} contributions over the last year.",
+)
+
+# ---------------------------------------------------------------- streak
+
 cols = [
-    (W / 6, f"{total:,}", "", "Total Contributions"),
-    (W / 2, str(current), "days" if current != 1 else "day", "Current Streak"),
-    (W * 5 / 6, str(longest), "days" if longest != 1 else "day", "Longest Streak"),
+    (W / 6, f"{total:,}", "", "Total contributions"),
+    (W / 2, str(current), "days" if current != 1 else "day", "Current streak"),
+    (W * 5 / 6, str(longest), "days" if longest != 1 else "day", "Longest streak"),
 ]
 parts = []
-for i, (cx, val, unit, lab) in enumerate(cols):
-    parts.append(label(cx, 82, lab, 13, MUTED))
-    parts.append(label(cx, 128, val, 34, ACCENT, weight="600"))
+for idx, (cx, val, unit, lab) in enumerate(cols):
+    parts.append(text(cx, 50, lab, 12))
+    parts.append(text(cx, 90, val, 30, "accent", "600"))
     if unit:
-        parts.append(label(cx, 148, unit, 14, ACCENT))
-    if i > 0:
-        x = W / 3 * i
-        parts.append(f'<line x1="{x:.0f}" y1="52" x2="{x:.0f}" y2="150" stroke="{DIVIDER}"/>')
-save("streak", "\n".join(parts))
+        parts.append(text(cx, 110, unit, 12, "muted"))
+    if idx:
+        parts.append(divider(W / 3 * idx, 28, W / 3 * idx, 108))
+
+save("streak", STREAK_H, "\n".join(parts), f"{current} day current streak, {longest} day longest streak")
 
 print(
     f"stats: stars={total_stars} commits={commits} prs={prs} issues={issues} contributed={contributed_to}"

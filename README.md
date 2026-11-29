@@ -1,90 +1,84 @@
-<!-- Banner with Gradient Overlay (Replace URL) -->
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:36BCF7,100:7C3AED&height=200&section=header&text=Abderrahmane%20Lebgaa&fontSize=80&fontAlignY=35&desc=Software%20Engineer%20%7C%20Flutter%20and%20Full%20Stack&descAlignY=55" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:36BCF7,100:7C3AED&height=190&section=header&text=Abderrahmane%20Lebgaa&fontSize=62&fontAlignY=34&desc=Software%20Engineering%20Student%20%C2%B7%20Algiers&descAlignY=58&descSize=18" width="100%" alt="Abderrahmane Lebgaa — Software Engineering Student, Algiers"/>
 </p>
 
-<!-- Typing Animation -->
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=26&pause=1000&color=36BCF7&center=true&vCenter=true&width=600&lines=Building+Cross-Platform+Apps;Flutter+%26+Full+Stack+Engineer;Final+Year+Software+Engineering+Student;Open+Source+Contributor" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&pause=1400&color=36BCF7&center=true&vCenter=true&width=560&lines=Flutter+apps%2C+and+the+backends+behind+them;Final-year+software+engineering+student" alt="Flutter apps, and the backends behind them"/>
 </p>
 
-<!-- Social Profiles (Centered with Icons) -->
 <p align="center">
-  <a href="https://github.com/LebgaaAbderrahmane"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white"/></a>
-  <a href="https://linkedin.com/in/abderrehmane-lebgaa"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-  <a href="https://abderrahmanelebgaa.dev"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white"/></a>
-  <a href="mailto:abdoulebgaa8@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white"/></a>
-  <a href="https://instagram.com/abderrahmane_lebgaa"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"/></a>
+  <a href="https://github.com/LebgaaAbderrahmane"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+  <a href="https://linkedin.com/in/abderrehmane-lebgaa"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="mailto:abdoulebgaa8@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+  <!-- <a href="https://abderrahmanelebgaa.dev"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a> -->
 </p>
 
 ---
 
-## 🧑‍💻 About Me
+I'm a final-year software engineering student in Algiers. I build Flutter apps, and the full-stack pieces they talk to — mostly TypeScript, occasionally Java.
 
-I'm a **Software Engineer** obsessed with scalable mobile architectures and clean UI/UX. I bridge the gap between frontend flair and backend robustness using Dart/Flutter and the Node.js/Java ecosystems.
+## 🛠 Now
 
-- 🔭 **Current Focus:** Building *Makla* – a food order and delivery app.
-- 👯 **Looking to collaborate on:** System Design, Microservices, and Flutter production scalability.
-- ⚡ **Fun Fact:** I love turning complex UI designs into pixel-perfect Flutter widgets.
+- Building **Sabikou** — an Arabic, right-to-left habit tracker for friend groups (Flutter + Firebase, Android).
+- Going deeper on **system design** and Flutter architecture.
+- Open to collaborating on mobile or open-source projects.
 
----
+## 📌 Selected work
 
-## 🐍 Dynamic Contribution Snake
-*(This grid updates daily via GitHub Actions!)*
+| Project | What it does | Stack |
+| :------ | :----------- | :---- |
+| **[Sabikou](https://github.com/LebgaaAbderrahmane/sabikou)** | Habit tracker for friend groups: one merged daily checklist, shared habits, and a weekly leaderboard per group. Arabic-first and fully right-to-left. | Flutter · Firebase |
+| **[Dentora](https://github.com/LebgaaAbderrahmane/dentora)** | Practice management for a dental clinic — public site, appointments, patient records, billing and reports, with offline support. | React 19 · TypeScript · Postgres · Docker |
+| **[EcomAssistant](https://github.com/LebgaaAbderrahmane/ecomAssistant)** | WhatsApp agent for Algerian cash-on-delivery merchants: confirms orders, follows up, answers product questions and syncs deliveries — in Derdja, French and Arabic. | TypeScript · Python · LangGraph · Docker |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/output/github-contribution-grid-snake-dark.svg?v=20260824" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/output/github-contribution-grid-snake.svg?v=20260824" />
-  <img alt="github-snake" src="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/output/github-contribution-grid-snake-dark.svg?v=20260824" />
-</picture>
+## 🧰 Toolkit
 
----
+<p>
+  <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter"/>
+  <img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white" alt="Dart"/>
+  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java"/>
+  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js"/>
+  <img src="https://img.shields.io/badge/Node.js-43853D?style=flat-square&logo=node.js&logoColor=white" alt="Node.js"/>
+  <img src="https://img.shields.io/badge/Spring-6DB33F?style=flat-square&logo=spring&logoColor=white" alt="Spring"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/MongoDB-4EA94B?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB"/>
+  <img src="https://img.shields.io/badge/Redis-DD0031?style=flat-square&logo=redis&logoColor=white" alt="Redis"/>
+  <img src="https://img.shields.io/badge/Docker-0DB7ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/Firebase-039BE5?style=flat-square&logo=firebase&logoColor=white" alt="Firebase"/>
+  <img src="https://img.shields.io/badge/Git-F05033?style=flat-square&logo=git&logoColor=white" alt="Git"/>
+</p>
 
-## 🛠️ Full Tech Stack
+<details>
+<summary>Everything else I reach for</summary>
 
-| **Category**       | **Technologies**                                                                                                                                                                                                 |
-|---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Languages**       | ![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) |
-| **Mobile/UI**       | ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) |
-| **Backend & DB**    | ![Spring](https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) |
-| **Databases**       | ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![Redis](https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge&logo=redis&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Hive](https://img.shields.io/badge/Hive-FDEE21?style=for-the-badge&logo=apachehive&logoColor=black) |
-| **DevOps & Tools**  | ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=for-the-badge&logo=kubernetes&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) |
-| **Cloud/Firebase**  | ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase)                                                                                                               |
+Kotlin · SQLite · Hive · Express · Tailwind CSS · Playwright · gRPC · Figma · Linux · Kubernetes
 
----
+</details>
 
-## 📌 Featured Projects
+## 📈 Activity
 
-| [**Makla**](https://github.com/LebgaaAbderrahmane/makla) | [**Dentora**](https://github.com/LebgaaAbderrahmane/dentora) |
-| :---: | :---: |
-| *A food order & delivery app – from browsing menus to doorstep delivery* | *Dentist clinic full management system with a patients portal & marketing site* |
-| ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black) | ![Next JS](https://img.shields.io/badge/Next-black?style=flat-square&logo=next.js&logoColor=white) ![Node](https://img.shields.io/badge/Node.js-43853D?style=flat-square&logo=node.js&logoColor=white) |
-
----
-
-## 📈 Advanced Analytics Dashboard
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/main/cards/stats.svg?v=20260826a" alt="GitHub stats"/>
-  <br/>
-  <img src="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/main/cards/streak.svg?v=20260826a" alt="Streak stats"/>
-  <br/>
-  <img src="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/main/cards/languages.svg?v=20260826a" alt="Top languages"/>
-  <br/>
-  <img src="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/main/cards/activity.svg?v=20260826a" alt="Monthly activity"/>
-</div>
-
-<!-- 3D Contributions Calendar (Generated by GitHub Action) -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/main/profile-3d-contrib/profile-night-rainbow.svg?v=20260824" width="80%" alt="3D Contributions"/>
+  <img src="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/main/cards/dashboard.svg" alt="Stars, commits this year, pull requests, issues, language share and monthly contributions"/>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/main/cards/streak.svg" alt="Total contributions, current streak and longest streak"/>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/output/github-contribution-grid-snake.svg" />
+    <img alt="A snake eating my contribution graph" src="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/output/github-contribution-grid-snake-dark.svg" />
+  </picture>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/LebgaaAbderrahmane/LebgaaAbderrahmane/main/profile-3d-contrib/profile-night-rainbow.svg" width="80%" alt="3D view of my contribution graph"/>
 </p>
 
 ---
 
-## 👀 Profile Views
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=LebgaaAbderrahmane&style=flat-square&color=36BCF7" alt="Profile views" />
-  <br/>
-  <i>Thanks for stopping by! 🚀</i>
-</p>
+<sub>Algiers, Algeria · cards, snake and 3D grid regenerate daily via GitHub Actions.</sub>

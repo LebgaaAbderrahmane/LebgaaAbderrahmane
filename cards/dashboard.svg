@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="420" viewBox="0 0 830 420" role="img" aria-label="5 stars, 792 commits this year, 177 pull requests. Top language JavaScript. 1,925 contributions over the last year.">
+  <style>
+  text{font-family:'Segoe UI', Ubuntu, sans-serif}
+  .bg{fill:#0d1117}
+  .fg{fill:#c9d1d9}
+  .muted{fill:#8b949e}
+  .accent{fill:#36BCF7}
+  .divider{stroke:#21262d}
+  .track{fill:#21262d}
+  @media (prefers-color-scheme: light){
+    .bg{fill:#ffffff}
+    .fg{fill:#1f2328}
+    .muted{fill:#57606a}
+    .accent{fill:#0969da}
+    .divider{stroke:#d0d7de}
+    .track{fill:#eaeef2}
+  }
+</style>
+  <rect width="830" height="420" rx="6" class="bg"/>
+<text x="83.0" y="60.0" text-anchor="middle" font-size="12" font-weight="400" class="muted">Stars</text>
+<text x="83.0" y="104.0" text-anchor="middle" font-size="32" font-weight="600" class="accent">5</text>
+<text x="249.0" y="60.0" text-anchor="middle" font-size="12" font-weight="400" class="muted">Commits this year</text>
+<text x="249.0" y="104.0" text-anchor="middle" font-size="32" font-weight="600" class="accent">792</text>
+<line x1="166.0" y1="30.0" x2="166.0" y2="112.0" class="divider" stroke-width="1"/>
+<text x="415.0" y="60.0" text-anchor="middle" font-size="12" font-weight="400" class="muted">Pull requests</text>
+<text x="415.0" y="104.0" text-anchor="middle" font-size="32" font-weight="600" class="accent">177</text>
+<line x1="332.0" y1="30.0" x2="332.0" y2="112.0" class="divider" stroke-width="1"/>
+<text x="581.0" y="60.0" text-anchor="middle" font-size="12" font-weight="400" class="muted">Issues</text>
+<text x="581.0" y="104.0" text-anchor="middle" font-size="32" font-weight="600" class="accent">56</text>
+<line x1="498.0" y1="30.0" x2="498.0" y2="112.0" class="divider" stroke-width="1"/>
+<text x="747.0" y="60.0" text-anchor="middle" font-size="12" font-weight="400" class="muted">Contributed to</text>
+<text x="747.0" y="104.0" text-anchor="middle" font-size="32" font-weight="600" class="accent">6</text>
+<line x1="664.0" y1="30.0" x2="664.0" y2="112.0" class="divider" stroke-width="1"/>
+<line x1="24.0" y1="130.0" x2="806.0" y2="130.0" class="divider" stroke-width="1"/>
+<text x="24.0" y="160.0" text-anchor="start" font-size="13" font-weight="600" class="fg">Languages</text>
+<text x="806.0" y="160.0" text-anchor="end" font-size="11" font-weight="400" class="muted">share of code, by volume</text>
+<rect x="24.0" y="174" width="500.8" height="12" rx="2.5" fill="#f1e05a"/>
+<rect x="526.8" y="174" width="179.2" height="12" rx="2.5" fill="#3178c6"/>
+<rect x="708.0" y="174" width="63.6" height="12" rx="2.5" fill="#00B4AB"/>
+<rect x="773.6" y="174" width="18.6" height="12" rx="2.5" fill="#e34c26"/>
+<rect x="794.2" y="174" width="9.8" height="12" rx="2.5" fill="#663399"/>
+<rect x="24.0" y="203" width="9" height="9" rx="2" fill="#f1e05a"/>
+<text x="39.0" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="fg">JavaScript</text>
+<text x="114.0" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="muted">64.3%</text>
+<rect x="175.1" y="203" width="9" height="9" rx="2" fill="#3178c6"/>
+<text x="190.1" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="fg">TypeScript</text>
+<text x="265.1" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="muted">23.2%</text>
+<rect x="326.2" y="203" width="9" height="9" rx="2" fill="#00B4AB"/>
+<text x="341.2" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="fg">Dart</text>
+<text x="376.4" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="muted">8.4%</text>
+<rect x="430.5" y="203" width="9" height="9" rx="2" fill="#e34c26"/>
+<text x="445.5" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="fg">HTML</text>
+<text x="486.6" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="muted">2.6%</text>
+<rect x="540.7" y="203" width="9" height="9" rx="2" fill="#663399"/>
+<text x="555.7" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="fg">CSS</text>
+<text x="586.3" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="muted">1.5%</text>
+<text x="24.0" y="242.0" text-anchor="start" font-size="11" font-weight="400" class="muted">23 languages across 47 repositories</text>
+<line x1="24.0" y1="260.0" x2="806.0" y2="260.0" class="divider" stroke-width="1"/>
+<text x="24.0" y="290.0" text-anchor="start" font-size="13" font-weight="600" class="fg">Contributions per month</text>
+<rect x="42.2" y="385.1" width="43.4" height="0.9" rx="3" class="accent"/>
+<text x="63.9" y="378.1" text-anchor="middle" font-size="10" font-weight="400" class="muted">7</text>
+<text x="63.9" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Dec</text>
+<rect x="106.0" y="383.8" width="43.4" height="2.2" rx="3" class="accent"/>
+<text x="127.8" y="376.8" text-anchor="middle" font-size="10" font-weight="400" class="muted">17</text>
+<text x="127.8" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Jan</text>
+<rect x="169.9" y="383.3" width="43.4" height="2.7" rx="3" class="accent"/>
+<text x="191.6" y="376.3" text-anchor="middle" font-size="10" font-weight="400" class="muted">21</text>
+<text x="191.6" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Feb</text>
+<rect x="233.7" y="381.6" width="43.4" height="4.4" rx="3" class="accent"/>
+<text x="255.4" y="374.6" text-anchor="middle" font-size="10" font-weight="400" class="muted">34</text>
+<text x="255.4" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Mar</text>
+<rect x="297.5" y="378.4" width="43.4" height="7.6" rx="3" class="accent"/>
+<text x="319.3" y="371.4" text-anchor="middle" font-size="10" font-weight="400" class="muted">59</text>
+<text x="319.3" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Apr</text>
+<rect x="361.4" y="384.6" width="43.4" height="1.4" rx="3" class="accent"/>
+<text x="383.1" y="377.6" text-anchor="middle" font-size="10" font-weight="400" class="muted">11</text>
+<text x="383.1" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">May</text>
+<rect x="425.2" y="378.7" width="43.4" height="7.3" rx="3" class="accent"/>
+<text x="446.9" y="371.7" text-anchor="middle" font-size="10" font-weight="400" class="muted">57</text>
+<text x="446.9" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Jun</text>
+<rect x="489.0" y="374.4" width="43.4" height="11.6" rx="3" class="accent"/>
+<text x="510.8" y="367.4" text-anchor="middle" font-size="10" font-weight="400" class="muted">90</text>
+<text x="510.8" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Jul</text>
+<rect x="552.9" y="323.1" width="43.4" height="62.9" rx="3" class="accent"/>
+<text x="574.6" y="316.1" text-anchor="middle" font-size="10" font-weight="400" class="muted">490</text>
+<text x="574.6" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Aug</text>
+<rect x="616.7" y="310.0" width="43.4" height="76.0" rx="3" class="accent"/>
+<text x="638.4" y="303.0" text-anchor="middle" font-size="10" font-weight="400" class="muted">592</text>
+<text x="638.4" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Sep</text>
+<rect x="680.5" y="346.8" width="43.4" height="39.2" rx="3" class="accent"/>
+<text x="702.2" y="339.8" text-anchor="middle" font-size="10" font-weight="400" class="muted">305</text>
+<text x="702.2" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Oct</text>
+<rect x="744.4" y="354.9" width="43.4" height="31.1" rx="3" class="accent"/>
+<text x="766.1" y="347.9" text-anchor="middle" font-size="10" font-weight="400" class="muted">242</text>
+<text x="766.1" y="402.0" text-anchor="middle" font-size="11" font-weight="400" class="muted">Nov</text>
+<line x1="32.0" y1="386.0" x2="798.0" y2="386.0" class="divider" stroke-width="1"/>
+</svg>
