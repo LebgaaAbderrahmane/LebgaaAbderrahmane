@@ -34,11 +34,11 @@
 <line x1="24.0" y1="130.0" x2="806.0" y2="130.0" class="divider" stroke-width="1"/>
 <text x="24.0" y="160.0" text-anchor="start" font-size="13" font-weight="600" class="fg">Languages</text>
 <text x="806.0" y="160.0" text-anchor="end" font-size="11" font-weight="400" class="muted">share of code, by volume</text>
-<rect x="24.0" y="174" width="549.4" height="12" rx="2.5" fill="#f1e05a"/>
-<rect x="575.4" y="174" width="157.3" height="12" rx="2.5" fill="#3178c6"/>
-<rect x="734.7" y="174" width="34.9" height="12" rx="2.5" fill="#00B4AB"/>
-<rect x="771.6" y="174" width="18.0" height="12" rx="2.5" fill="#e34c26"/>
-<rect x="791.6" y="174" width="12.4" height="12" rx="2.5" fill="#3572A5"/>
+<rect x="24.0" y="174" width="549.2" height="12" rx="2.5" fill="#f1e05a"/>
+<rect x="575.2" y="174" width="157.2" height="12" rx="2.5" fill="#3178c6"/>
+<rect x="734.4" y="174" width="34.9" height="12" rx="2.5" fill="#00B4AB"/>
+<rect x="771.3" y="174" width="18.0" height="12" rx="2.5" fill="#e34c26"/>
+<rect x="791.3" y="174" width="12.7" height="12" rx="2.5" fill="#3572A5"/>
 <rect x="24.0" y="203" width="9" height="9" rx="2" fill="#f1e05a"/>
 <text x="39.0" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="fg">JavaScript</text>
 <text x="114.0" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="muted">70.5%</text>
@@ -53,7 +53,7 @@
 <text x="486.6" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="muted">2.6%</text>
 <rect x="540.7" y="203" width="9" height="9" rx="2" fill="#3572A5"/>
 <text x="555.7" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="fg">Python</text>
-<text x="604.9" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="muted">1.8%</text>
+<text x="604.9" y="212.0" text-anchor="start" font-size="12" font-weight="400" class="muted">1.9%</text>
 <text x="24.0" y="242.0" text-anchor="start" font-size="11" font-weight="400" class="muted">19 languages across 27 repositories</text>
 <line x1="24.0" y1="260.0" x2="806.0" y2="260.0" class="divider" stroke-width="1"/>
 <text x="24.0" y="290.0" text-anchor="start" font-size="13" font-weight="600" class="fg">Contributions per month</text>
